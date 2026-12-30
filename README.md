@@ -7,7 +7,9 @@ Aplicación para crear tickets de soporte, listarlos y cambiar su estado.
 
 ## Estado del proyecto
 
-En construcción. Completados: **Paso 0 (entorno y estructura base)** y **Paso 1 (esqueleto del backend)**.
+En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)** y **Paso 2 (modelo y base de datos)**.
+
+El recorrido paso a paso y su estado están en [`plan.md`](plan.md). Las reglas de trabajo y decisiones técnicas están en [`AGENTS.md`](AGENTS.md).
 
 ## Decisiones acordadas
 
@@ -22,9 +24,17 @@ En construcción. Completados: **Paso 0 (entorno y estructura base)** y **Paso 1
 ## Estructura
 
 ```text
+compose.yaml            SQL Server 2022 Developer en Docker
+.env.example            Plantilla de variables locales (.env no se versiona)
+plan.md                 Pasos del proyecto y su estado
+AGENTS.md               Guía de trabajo para agentes
+dotnet-tools.json       Herramienta local dotnet-ef
 backend/
   Tickets.sln
   Tickets.Api/          API ASP.NET Core
+    Controllers/        Controladores HTTP
+    Data/               DbContext y migraciones de EF Core
+    Domain/             Entidad Ticket y enum TicketStatus
 frontend/               aplicación Angular (se crea en el Paso 5)
 ```
 
@@ -44,6 +54,34 @@ Si `docker` pide permisos de administrador, hay que cerrar sesión y volver a en
 ## Cómo ejecutar la aplicación
 
 Pendiente: el orden de arranque completo (base de datos, backend y frontend) se documenta a medida que avanzan los pasos.
+
+### Base de datos (SQL Server en Docker)
+
+`compose.yaml` levanta SQL Server 2022 Developer en `localhost:1433`, con un volumen persistente llamado `sqlserver_data`. La contraseña local de `sa` vive en `.env`, que no se versiona; `.env.example` es la plantilla.
+
+Desde la raíz del repositorio:
+
+```bash
+docker compose up -d      # arranca SQL Server (la primera vez descarga la imagen)
+docker compose ps         # muestra el estado del contenedor
+docker compose stop       # detiene el contenedor sin borrar datos
+docker compose start      # lo vuelve a arrancar
+docker compose down       # borra el contenedor y la red, pero conserva el volumen
+```
+
+No usar `docker compose down -v` salvo que se quiera borrar también la base de datos.
+
+La API lee la cadena de conexión desde user-secrets (`ConnectionStrings:DefaultConnection`), fuera del repositorio. El formato es:
+
+```text
+Server=localhost,1433;Database=TicketsDb;User Id=sa;Password=<contraseña>;TrustServerCertificate=True;Encrypt=True
+```
+
+Las migraciones se aplican con:
+
+```bash
+dotnet ef database update --project backend/Tickets.Api
+```
 
 ### Backend
 

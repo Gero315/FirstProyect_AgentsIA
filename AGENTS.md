@@ -1,0 +1,113 @@
+# Guía para agentes
+
+Este archivo explica cómo trabajar en este repositorio. Leelo completo antes de hacer cambios.
+
+## Objetivo y forma de trabajo
+
+- El objetivo principal es que el usuario aprenda a trabajar con agentes. La aplicación es el medio, no el fin.
+- El usuario tiene poca experiencia en Angular. Explicar los conceptos con claridad, sin darlos por sabidos y sin abrumar con teoría.
+- Responder en español. La interfaz y la documentación van en español; los identificadores del código van en inglés.
+- Trabajar de a un paso por vez siguiendo `plan.md`. No adelantar tareas de pasos posteriores sin pedirlo.
+- Antes de modificar archivos, indicar brevemente el objetivo, qué se va a tocar y cómo se va a verificar.
+- Al terminar un paso, entregar: qué cambió, resultado de las verificaciones, cómo probarlo el usuario, concepto aprendido y commit sugerido o realizado.
+- No avanzar al paso siguiente sin la confirmación del usuario.
+- Verificar ejecutando, no solo leyendo código. No afirmar que algo funciona sin evidencia.
+- Si algo falla, mostrar el error relevante y explicarlo antes de seguir.
+- Al cerrar un paso, marcar `[x]` en `plan.md` y actualizar la sección «Estado actual» de este archivo.
+
+## Cuidado del contexto y comandos ruidosos
+
+- Ejecutar comandos ruidosos en modo silencioso: `--nologo -v q` o `--verbosity quiet` en .NET, filtros y `--tail` en Docker, salidas HTTP resumidas.
+- Redirigir salidas largas (descargas de Docker, migraciones, compilaciones) a archivos en `/tmp/opencode/` y mostrar solo el código de salida, el resumen o las últimas líneas relevantes.
+- Ante un error, ampliar únicamente la parte necesaria; no volcar logs completos.
+- No imprimir archivos generados extensos ni migraciones completas si alcanza con revisar partes puntuales.
+- Nunca ocultar errores ni secretos: si un comando falla, mostrar la porción relevante del log.
+
+## Seguridad y secretos
+
+- Las contraseñas y cadenas de conexión no se commitean, no se imprimen en la salida y no se muestran en resúmenes.
+- La contraseña local de SQL Server vive en `.env` (ignorado por Git); `.env.example` solo tiene un placeholder.
+- La cadena de conexión de la API vive en user-secrets de .NET, fuera del repositorio.
+- No ejecutar `docker compose down -v` sin autorización explícita: borra el volumen y las bases.
+- Los secretos reales no se pegan en el chat.
+
+## Entorno
+
+Verificado el 28/12/2026 en Ubuntu 24.04:
+
+- .NET SDK 10.0.405 (LTS), instalado en `/home/german/.dotnet`. Si `dotnet` no está en el `PATH` del shell de herramientas, usar `/home/german/.dotnet/dotnet` o exportar `PATH="$HOME/.dotnet:$PATH"`.
+- Node.js 22.22.0 y npm 10.9.4.
+- Docker 29.1.3 y Docker Compose 2.40.3, instalados desde los repositorios oficiales de Ubuntu.
+- El usuario `german` pertenece al grupo `docker`. Si la sesión no se reinició después de agregarlo, usar `sg docker -c '...'` para los comandos de Docker.
+- La raíz del proyecto tiene espacios en la ruta: citar las rutas en los comandos.
+- `apt update` puede fallar por repositorios de terceros (por ejemplo, VSCodium sin clave). No modificarlos sin permiso; si hiciera falta instalar algo con apt, usar solo las fuentes oficiales de Ubuntu en un directorio aislado.
+- Git local: usuario `German`, correo `german@localhost` (placeholder). Cambiar solo si el usuario lo pide.
+
+## Arquitectura y estructura
+
+```text
+compose.yaml                 SQL Server en Docker
+.env.example / .env          Variables locales de Docker (.env no se commitea)
+plan.md                      Pasos con estado [x] / [ ]
+AGENTS.md                    Esta guía
+dotnet-tools.json            Herramienta local dotnet-ef
+backend/
+  Tickets.sln
+  Tickets.Api/               ASP.NET Core Web API (.NET 10)
+    Controllers/             Controladores
+    Data/                    DbContext y migraciones
+    Domain/                  Entidades y enums
+frontend/                    Angular (se crea en el Paso 5)
+```
+
+- Backend: ASP.NET Core Web API con controladores, EF Core Code First y SQL Server.
+- API de desarrollo: `http://localhost:5080` (perfil `http`, sin HTTPS).
+- Swagger: `/swagger` y `/swagger/v1/swagger.json`, solo en entorno Development.
+- Salud: `GET /health`.
+- Base: `TicketsDb` en SQL Server, contenedor `tickets-sqlserver`, puerto local `1433` (configurable con `MSSQL_PORT`).
+
+## Decisiones del producto
+
+- MVP sin inicio de sesión; todos los tickets son compartidos.
+- Campos de `Ticket`: `Id`, `Title`, `Description`, `Status`, `CreatedAt`, `UpdatedAt`.
+- `Title` es obligatorio, máximo 120 caracteres. `Description` es obligatoria, máximo 2000 caracteres.
+- Estados (`TicketStatus`): `New`, `InProgress`, `Resolved`, `Closed`. En la interfaz se muestran como Nuevo, En progreso, Resuelto y Cerrado.
+- En el MVP se puede cambiar a cualquier estado válido. Un ticket nuevo siempre empieza en `New`.
+- En la base, el estado se guarda como texto, no como número.
+- Las fechas se manejan en UTC con `DateTimeOffset`.
+- Endpoints previstos: `GET /api/tickets`, `POST /api/tickets`, `PATCH /api/tickets/{id}/status`.
+- Las respuestas usan DTOs; las entidades no se exponen directamente.
+- Validación en el backend con DataAnnotations y errores con ProblemDetails.
+- No hay paginación, filtros, prioridad, adjuntos, comentarios ni eliminación en el MVP.
+
+## Decisiones de Angular
+
+- Usar la versión estable actual de Angular con componentes standalone.
+- Estado con signals; no usar NgRx en el MVP.
+- Formularios reactivos para crear tickets.
+- CSS simple; no usar Angular Material en el MVP.
+- Sin router al principio: una sola pantalla con formulario y listado. Se agrega si aparece una vista de detalle u otra pantalla.
+- Sin SSR.
+- `TicketService` centraliza las llamadas HTTP y el estado compartido de tickets, carga y error. Los componentes llaman a métodos simples del servicio y no manejan HTTP directamente.
+- El proxy de desarrollo de Angular reenvía `/api` al backend para evitar CORS en desarrollo.
+- Al cambiar el estado, esperar la confirmación del servidor antes de actualizar la pantalla; no hacer actualizaciones optimistas.
+- El objetivo es introducir pocos conceptos nuevos por paso y explicar cada uno.
+
+## Pruebas y calidad
+
+- Backend: pruebas de integración en el Paso 4, con una base de pruebas separada.
+- Frontend: compilación de producción y prueba manual guiada en el MVP; no se prioriza una suite de tests de UI.
+- Cada paso debe compilar antes de hacer commit.
+
+## Git
+
+- Un commit por paso verificado.
+- Ramas: trabajar en `main` mientras el proyecto sea local y de un solo autor.
+- No reescribir historial ni descartar cambios del usuario sin permiso.
+
+## Estado actual
+
+- Paso 0 completado: entorno instalado, repositorio inicializado.
+- Paso 1 completado: solución, API con controladores, `/health`, Swagger y README.
+- Paso 2 completado: `plan.md`, `AGENTS.md`, SQL Server 2022 Developer en Docker (`compose.yaml`, `.env`, `.env.example`), EF Core 10.0.16, `Ticket`, `TicketStatus`, `TicketsDbContext`, user-secrets, migración `InitialCreate` aplicada y persistencia verificada.
+- Próximo paso: Paso 3 (endpoints de tickets).
