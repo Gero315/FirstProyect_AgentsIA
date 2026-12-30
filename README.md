@@ -7,7 +7,7 @@ Aplicación para crear tickets de soporte, listarlos y cambiar su estado.
 
 ## Estado del proyecto
 
-En construcción. Completado: **Paso 0 (entorno y estructura base)**.
+En construcción. Completados: **Paso 0 (entorno y estructura base)** y **Paso 1 (esqueleto del backend)**.
 
 ## Decisiones acordadas
 
@@ -22,8 +22,10 @@ En construcción. Completado: **Paso 0 (entorno y estructura base)**.
 ## Estructura
 
 ```text
-backend/    API .NET, lógica y pruebas
-frontend/   aplicación Angular
+backend/
+  Tickets.sln
+  Tickets.Api/          API ASP.NET Core
+frontend/               aplicación Angular (se crea en el Paso 5)
 ```
 
 La estructura se completa en los pasos siguientes.
@@ -41,4 +43,17 @@ Si `docker` pide permisos de administrador, hay que cerrar sesión y volver a en
 
 ## Cómo ejecutar la aplicación
 
-Pendiente: el orden de arranque (base de datos, backend y frontend) se documenta a medida que avanzan los pasos.
+Pendiente: el orden de arranque completo (base de datos, backend y frontend) se documenta a medida que avanzan los pasos.
+
+### Backend
+
+Desde la raíz del repositorio:
+
+```bash
+dotnet run --project backend/Tickets.Api --launch-profile http
+```
+
+La API queda escuchando en `http://localhost:5080`:
+
+- Salud: `http://localhost:5080/health`
+- Swagger (solo en desarrollo): `http://localhost:5080/swagger`
