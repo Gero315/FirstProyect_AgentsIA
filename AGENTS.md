@@ -57,6 +57,7 @@ backend/
     Controllers/             Controladores
     Data/                    DbContext y migraciones
     Domain/                  Entidades y enums
+    Dtos/                    Contratos de entrada y salida de la API
 frontend/                    Angular (se crea en el Paso 5)
 ```
 
@@ -110,4 +111,5 @@ frontend/                    Angular (se crea en el Paso 5)
 - Paso 0 completado: entorno instalado, repositorio inicializado.
 - Paso 1 completado: solución, API con controladores, `/health`, Swagger y README.
 - Paso 2 completado: `plan.md`, `AGENTS.md`, SQL Server 2022 Developer en Docker (`compose.yaml`, `.env`, `.env.example`), EF Core 10.0.16, `Ticket`, `TicketStatus`, `TicketsDbContext`, user-secrets, migración `InitialCreate` aplicada y persistencia verificada.
-- Próximo paso: Paso 3 (endpoints de tickets).
+- Paso 3 completado: DTOs en `Dtos/`, `TicketsController` con `GET /api/tickets`, `POST /api/tickets` y `PATCH /api/tickets/{id}/status`, validación con DataAnnotations, estados en JSON como texto y errores con ProblemDetails; flujo verificado contra SQL Server y Swagger.
+- Próximo paso: Paso 4 (pruebas del backend).

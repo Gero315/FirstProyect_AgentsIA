@@ -40,7 +40,7 @@ Las reglas de trabajo, decisiones y detalles del entorno están en `AGENTS.md`.
 
 **Por qué:** Code First permite versionar el esquema desde el código y mantener las contraseñas fuera del repositorio.
 
-## [ ] Paso 3 — Endpoints de tickets
+## [x] Paso 3 — Endpoints de tickets
 
 - Crear DTOs de entrada y salida, separados de la entidad.
 - Implementar `GET /api/tickets`, `POST /api/tickets` y `PATCH /api/tickets/{id}/status`.

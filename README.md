@@ -7,7 +7,7 @@ Aplicación para crear tickets de soporte, listarlos y cambiar su estado.
 
 ## Estado del proyecto
 
-En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)** y **Paso 2 (modelo y base de datos)**.
+En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)** y **Paso 3 (endpoints de tickets)**.
 
 El recorrido paso a paso y su estado están en [`plan.md`](plan.md). Las reglas de trabajo y decisiones técnicas están en [`AGENTS.md`](AGENTS.md).
 
@@ -35,6 +35,7 @@ backend/
     Controllers/        Controladores HTTP
     Data/               DbContext y migraciones de EF Core
     Domain/             Entidad Ticket y enum TicketStatus
+    Dtos/               Contratos de entrada y salida de la API
 frontend/               aplicación Angular (se crea en el Paso 5)
 ```
 

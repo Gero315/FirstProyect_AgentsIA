@@ -4,3 +4,27 @@ GET {{Tickets.Api_HostAddress}}/health
 Accept: application/json
 
 ###
+
+GET {{Tickets.Api_HostAddress}}/api/tickets
+Accept: application/json
+
+###
+
+POST {{Tickets.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "No puedo iniciar sesión",
+  "description": "Al ingresar mis credenciales la página queda cargando."
+}
+
+###
+
+PATCH {{Tickets.Api_HostAddress}}/api/tickets/1/status
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}
+
+###
