@@ -58,6 +58,7 @@ backend/
     Data/                    DbContext y migraciones
     Domain/                  Entidades y enums
     Dtos/                    Contratos de entrada y salida de la API
+  Tickets.Api.Tests/         Pruebas de integración (xUnit + WebApplicationFactory)
 frontend/                    Angular (se crea en el Paso 5)
 ```
 
@@ -66,6 +67,7 @@ frontend/                    Angular (se crea en el Paso 5)
 - Swagger: `/swagger` y `/swagger/v1/swagger.json`, solo en entorno Development.
 - Salud: `GET /health`.
 - Base: `TicketsDb` en SQL Server, contenedor `tickets-sqlserver`, puerto local `1433` (configurable con `MSSQL_PORT`).
+- Base de pruebas: `TicketsDb_Tests` en la misma instancia; la crea y migra el proyecto de pruebas. Los tests nunca deben usar `TicketsDb`.
 
 ## Decisiones del producto
 
@@ -96,9 +98,11 @@ frontend/                    Angular (se crea en el Paso 5)
 
 ## Pruebas y calidad
 
-- Backend: pruebas de integración en el Paso 4, con una base de pruebas separada.
+- Backend: proyecto `backend/Tickets.Api.Tests` (xUnit + `Microsoft.AspNetCore.Mvc.Testing`). Las pruebas son de integración y levantan la API real con `WebApplicationFactory<Program>`.
+- Usan la base separada `TicketsDb_Tests` (misma instancia SQL Server). `TicketsApiFactory` reutiliza la cadena de user-secrets, cambia el nombre de la base, aplica migraciones y limpia `Tickets` antes y después de cada prueba; incluye un guardia que aborta si el contexto apunta a `TicketsDb`.
+- Comando: `dotnet test backend/Tickets.sln` (con el contenedor de SQL Server arriba).
 - Frontend: compilación de producción y prueba manual guiada en el MVP; no se prioriza una suite de tests de UI.
-- Cada paso debe compilar antes de hacer commit.
+- Cada paso debe compilar y las pruebas del backend deben pasar antes de hacer commit.
 
 ## Git
 
@@ -115,4 +119,5 @@ frontend/                    Angular (se crea en el Paso 5)
 - Paso 1 completado: solución, API con controladores, `/health`, Swagger y README.
 - Paso 2 completado: `plan.md`, `AGENTS.md`, SQL Server 2022 Developer en Docker (`compose.yaml`, `.env`, `.env.example`), EF Core 10.0.16, `Ticket`, `TicketStatus`, `TicketsDbContext`, user-secrets, migración `InitialCreate` aplicada y persistencia verificada.
 - Paso 3 completado: DTOs en `Dtos/`, `TicketsController` con `GET /api/tickets`, `POST /api/tickets` y `PATCH /api/tickets/{id}/status`, validación con DataAnnotations, estados en JSON como texto y errores con ProblemDetails; flujo verificado contra SQL Server y Swagger.
-- Próximo paso: Paso 4 (pruebas del backend).
+- Paso 4 completado: proyecto xUnit `Tickets.Api.Tests` con `WebApplicationFactory<Program>`, 12 pruebas de integración (listar vacío/orden, crear con éxito y validaciones, cambiar estado con éxito/salto/404/estado inválido/sin estado), base separada `TicketsDb_Tests` creada por migraciones y limpiada antes y después de cada prueba; las 12 pruebas pasan y se verificó que `TicketsDb` queda intacta.
+- Próximo paso: Paso 5 (base de Angular y listado).

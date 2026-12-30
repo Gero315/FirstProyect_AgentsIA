@@ -15,7 +15,7 @@ Proyecto oficial en GitHub: [Gero315/FirstProyect_AgentsIA](https://github.com/G
 
 ## Estado del proyecto
 
-En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)** y **Paso 3 (endpoints de tickets)**.
+En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)**, **Paso 3 (endpoints de tickets)** y **Paso 4 (pruebas del backend)**.
 
 El recorrido paso a paso y su estado están en [`plan.md`](plan.md). Las reglas de trabajo y decisiones técnicas están en [`AGENTS.md`](AGENTS.md).
 
@@ -44,6 +44,7 @@ backend/
     Data/               DbContext y migraciones de EF Core
     Domain/             Entidad Ticket y enum TicketStatus
     Dtos/               Contratos de entrada y salida de la API
+  Tickets.Api.Tests/    Pruebas de integración con xUnit y base TicketsDb_Tests
 frontend/               aplicación Angular (se crea en el Paso 5)
 ```
 
@@ -104,3 +105,15 @@ La API queda escuchando en `http://localhost:5080`:
 
 - Salud: `http://localhost:5080/health`
 - Swagger (solo en desarrollo): `http://localhost:5080/swagger`
+
+### Pruebas del backend
+
+Las pruebas de integración están en `backend/Tickets.Api.Tests` (xUnit + `WebApplicationFactory`) y levantan la API real sobre una base separada, `TicketsDb_Tests`, en la misma instancia de SQL Server. La cadena se reutiliza de los user-secrets de la API (o de la variable `ConnectionStrings__DefaultConnection`); las pruebas solo cambian el nombre de la base y nunca tocan `TicketsDb`.
+
+Con el contenedor de SQL Server en marcha:
+
+```bash
+dotnet test backend/Tickets.sln
+```
+
+La primera ejecución crea `TicketsDb_Tests` y aplica la migración inicial. La tabla de tickets se vacía antes y después de cada prueba, por lo que son independientes y repetibles. La suite cubre crear, listar y cambiar estado, además de las validaciones (título/descripción) y el ticket inexistente (404).

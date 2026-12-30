@@ -52,7 +52,7 @@ Las reglas de trabajo, decisiones y detalles del entorno están en `AGENTS.md`.
 
 **Por qué:** definir un contrato chico y estable antes de construir la interfaz.
 
-## [ ] Paso 4 — Pruebas del backend
+## [x] Paso 4 — Pruebas del backend
 
 - Agregar pruebas de integración para crear, listar y cambiar estado.
 - Cubrir validaciones y recurso inexistente.

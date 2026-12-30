@@ -29,3 +29,6 @@ if (app.Environment.IsDevelopment())
 app.MapControllers();
 
 app.Run();
+
+// Necesario para que el proyecto de pruebas pueda usar WebApplicationFactory<Program>.
+public partial class Program { }
