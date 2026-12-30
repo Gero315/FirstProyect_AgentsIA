@@ -63,7 +63,7 @@ Si `docker` pide permisos de administrador, hay que cerrar sesión y volver a en
 
 ## Cómo ejecutar la aplicación
 
-Pendiente: el orden de arranque completo (base de datos, backend y frontend) se documenta a medida que avanzan los pasos.
+La base de datos, el backend y las pruebas ya están documentados en las secciones siguientes. El orden de arranque completo con el frontend se cierra en el Paso 8; la aplicación Angular se crea en el Paso 5.
 
 ### Base de datos (SQL Server en Docker)
 
@@ -106,6 +106,8 @@ La API queda escuchando en `http://localhost:5080`:
 - Salud: `http://localhost:5080/health`
 - Swagger (solo en desarrollo): `http://localhost:5080/swagger`
 
+El archivo [`backend/Tickets.Api/Tickets.Api.http`](backend/Tickets.Api/Tickets.Api.http) contiene peticiones de ejemplo (salud, listado, creación y cambio de estado) listas para ejecutar desde Rider/Visual Studio o la extensión **REST Client** de VS Code. El PATCH de ejemplo usa el id `1`; hay que cambiarlo por el id de un ticket existente, que se obtiene con el GET.
+
 ### Pruebas del backend
 
 Las pruebas de integración están en `backend/Tickets.Api.Tests` (xUnit + `WebApplicationFactory`) y levantan la API real sobre una base separada, `TicketsDb_Tests`, en la misma instancia de SQL Server. La cadena se reutiliza de los user-secrets de la API (o de la variable `ConnectionStrings__DefaultConnection`); las pruebas solo cambian el nombre de la base y nunca tocan `TicketsDb`.
@@ -116,4 +118,4 @@ Con el contenedor de SQL Server en marcha:
 dotnet test backend/Tickets.sln
 ```
 
-La primera ejecución crea `TicketsDb_Tests` y aplica la migración inicial. La tabla de tickets se vacía antes y después de cada prueba, por lo que son independientes y repetibles. La suite cubre crear, listar y cambiar estado, además de las validaciones (título/descripción) y el ticket inexistente (404).
+La primera ejecución crea `TicketsDb_Tests` y aplica la migración inicial. La tabla de tickets se vacía antes y después de cada prueba, por lo que son independientes y repetibles. La suite cubre la salud de la API (`GET /health`), crear, listar y cambiar estado, además de las validaciones (título/descripción) y el ticket inexistente (404).

@@ -17,8 +17,6 @@ public sealed class TicketsApiFactory : WebApplicationFactory<Program>
 {
     public const string TestDatabaseName = "TicketsDb_Tests";
 
-    private readonly string _testConnectionString;
-
     public TicketsApiFactory()
     {
         // Reutilizamos la misma cadena de desarrollo guardada en user-secrets
@@ -40,7 +38,7 @@ public sealed class TicketsApiFactory : WebApplicationFactory<Program>
 
         // Cambiamos únicamente el nombre de la base; usuario, contraseña, servidor y
         // certificado se mantienen. Así las pruebas usan una base distinta (TicketsDb_Tests).
-        _testConnectionString = new SqlConnectionStringBuilder(baseConnectionString)
+        string testConnectionString = new SqlConnectionStringBuilder(baseConnectionString)
         {
             InitialCatalog = TestDatabaseName
         }.ConnectionString;
@@ -50,7 +48,7 @@ public sealed class TicketsApiFactory : WebApplicationFactory<Program>
         // que Program.cs registre el DbContext.
         Environment.SetEnvironmentVariable(
             "ConnectionStrings__DefaultConnection",
-            _testConnectionString);
+            testConnectionString);
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)

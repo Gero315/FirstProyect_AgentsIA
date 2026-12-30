@@ -15,7 +15,6 @@ public sealed class TicketsController(TicketsDbContext dbContext) : ControllerBa
     public async Task<ActionResult<IReadOnlyList<TicketResponse>>> GetAll(CancellationToken cancellationToken)
     {
         var tickets = await dbContext.Tickets
-            .AsNoTracking()
             .OrderByDescending(ticket => ticket.CreatedAt)
             .ThenByDescending(ticket => ticket.Id)
             .Select(ticket => new TicketResponse(

@@ -41,6 +41,24 @@ public sealed class TicketsEndpointsTests : IClassFixture<TicketsApiFactory>, IA
     // Después de cada prueba: limpiamos los datos generados para no dejar residuos.
     public Task DisposeAsync() => _factory.ResetDatabaseAsync();
 
+    // ---------- GET /health ----------
+
+    [Fact]
+    public async Task Health_ReturnsOkWithServiceInfo()
+    {
+        HttpResponseMessage response = await _client.GetAsync("/health");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+
+        string raw = await response.Content.ReadAsStringAsync();
+        using JsonDocument document = JsonDocument.Parse(raw);
+
+        Assert.Equal("ok", document.RootElement.GetProperty("status").GetString());
+        Assert.Equal("Tickets.Api", document.RootElement.GetProperty("service").GetString());
+        Assert.True(document.RootElement.TryGetProperty("timestampUtc", out _));
+    }
+
     // ---------- GET /api/tickets ----------
 
     [Fact]
