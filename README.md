@@ -5,6 +5,14 @@ Aplicación para crear tickets de soporte, listarlos y cambiar su estado.
 - **Backend:** ASP.NET Core Web API + Entity Framework Core + SQL Server.
 - **Frontend:** Angular.
 
+## Repositorio
+
+Proyecto oficial en GitHub: [Gero315/FirstProyect_AgentsIA](https://github.com/Gero315/FirstProyect_AgentsIA).
+
+- Clonar por SSH: `git clone git@github.com:Gero315/FirstProyect_AgentsIA.git`
+- Rama de trabajo: `main`
+- Cada paso verificado se commitea y se sube a GitHub con `git push origin main`.
+
 ## Estado del proyecto
 
 En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)** y **Paso 3 (endpoints de tickets)**.

@@ -9,11 +9,11 @@ Este archivo explica cómo trabajar en este repositorio. Leelo completo antes de
 - Responder en español. La interfaz y la documentación van en español; los identificadores del código van en inglés.
 - Trabajar de a un paso por vez siguiendo `plan.md`. No adelantar tareas de pasos posteriores sin pedirlo.
 - Antes de modificar archivos, indicar brevemente el objetivo, qué se va a tocar y cómo se va a verificar.
-- Al terminar un paso, entregar: qué cambió, resultado de las verificaciones, cómo probarlo el usuario, concepto aprendido y commit sugerido o realizado.
+- Al terminar un paso, entregar: qué cambió, resultado de las verificaciones, cómo probarlo el usuario, concepto aprendido y commit realizado y subido a GitHub.
 - No avanzar al paso siguiente sin la confirmación del usuario.
 - Verificar ejecutando, no solo leyendo código. No afirmar que algo funciona sin evidencia.
 - Si algo falla, mostrar el error relevante y explicarlo antes de seguir.
-- Al cerrar un paso, marcar `[x]` en `plan.md` y actualizar la sección «Estado actual» de este archivo.
+- Al cerrar un paso, marcar `[x]` en `plan.md`, actualizar la sección «Estado actual» de este archivo y subir el commit a GitHub con `git push origin main`.
 
 ## Cuidado del contexto y comandos ruidosos
 
@@ -41,7 +41,7 @@ Verificado el 28/12/2026 en Ubuntu 24.04:
 - El usuario `german` pertenece al grupo `docker`. Si la sesión no se reinició después de agregarlo, usar `sg docker -c '...'` para los comandos de Docker.
 - La raíz del proyecto tiene espacios en la ruta: citar las rutas en los comandos.
 - `apt update` puede fallar por repositorios de terceros (por ejemplo, VSCodium sin clave). No modificarlos sin permiso; si hiciera falta instalar algo con apt, usar solo las fuentes oficiales de Ubuntu en un directorio aislado.
-- Git local: usuario `German`, correo `german@localhost` (placeholder). Cambiar solo si el usuario lo pide.
+- Git: usuario `German`, correo `53455140+Gero315@users.noreply.github.com` (noreply de GitHub). Remoto `origin`: `git@github.com:Gero315/FirstProyect_AgentsIA.git`. Autenticación con GitHub por clave SSH (`~/.ssh/id_ed25519`).
 
 ## Arquitectura y estructura
 
@@ -103,11 +103,14 @@ frontend/                    Angular (se crea en el Paso 5)
 ## Git
 
 - Un commit por paso verificado.
-- Ramas: trabajar en `main` mientras el proyecto sea local y de un solo autor.
-- No reescribir historial ni descartar cambios del usuario sin permiso.
+- Ramas: trabajar en `main` mientras el proyecto sea de un solo autor.
+- El remoto oficial es `origin` (`git@github.com:Gero315/FirstProyect_AgentsIA.git`). Cada paso cerrado se sube a GitHub con `git push origin main`; no alcanza con commitear solo en local.
+- La autenticación con GitHub usa una clave SSH local. La clave privada (`~/.ssh/id_ed25519`) nunca se comparte ni se copia al repositorio; solo la pública se agrega a GitHub.
+- No reescribir historial ya publicado ni descartar cambios del usuario sin permiso.
 
 ## Estado actual
 
+- Repositorio oficial en GitHub: [Gero315/FirstProyect_AgentsIA](https://github.com/Gero315/FirstProyect_AgentsIA) (remoto `origin`, rama `main`).
 - Paso 0 completado: entorno instalado, repositorio inicializado.
 - Paso 1 completado: solución, API con controladores, `/health`, Swagger y README.
 - Paso 2 completado: `plan.md`, `AGENTS.md`, SQL Server 2022 Developer en Docker (`compose.yaml`, `.env`, `.env.example`), EF Core 10.0.16, `Ticket`, `TicketStatus`, `TicketsDbContext`, user-secrets, migración `InitialCreate` aplicada y persistencia verificada.
