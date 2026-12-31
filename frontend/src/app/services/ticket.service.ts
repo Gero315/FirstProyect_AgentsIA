@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { Ticket } from '../models/ticket';
+import { Observable, tap } from 'rxjs';
+import { CreateTicketRequest, Ticket } from '../models/ticket';
 
 @Injectable({ providedIn: 'root' })
 export class TicketService {
@@ -29,5 +30,14 @@ export class TicketService {
         this.loadingState.set(false);
       },
     });
+  }
+
+  createTicket(request: CreateTicketRequest): Observable<Ticket> {
+    return this.http.post<Ticket>(this.apiUrl, request).pipe(
+      tap((ticket) => {
+        this.errorState.set(null);
+        this.ticketsState.update((tickets) => [ticket, ...tickets]);
+      }),
+    );
   }
 }

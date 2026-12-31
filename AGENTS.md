@@ -63,9 +63,9 @@ backend/
 frontend/                    Angular 21 (componentes standalone, signals)
   proxy.conf.json            Reenvía /api a http://localhost:5080 en desarrollo
   src/app/
-    models/ticket.ts         Interface Ticket, tipo TicketStatus y etiquetas en español
-    services/ticket.service.ts  HttpClient y estado compartido con signals
-    app.ts / app.html / app.css  Pantalla principal y listado
+    models/ticket.ts         Interface Ticket, CreateTicketRequest, tipo TicketStatus y etiquetas en español
+    services/ticket.service.ts  HttpClient, estado con signals, loadTickets() y createTicket()
+    app.ts / app.html / app.css  Pantalla principal con formulario reactivo y listado
 ```
 
 - Backend: ASP.NET Core Web API con controladores, EF Core Code First y SQL Server.
@@ -98,7 +98,8 @@ frontend/                    Angular 21 (componentes standalone, signals)
 - Sin router al principio: una sola pantalla con formulario y listado. Se agrega si aparece una vista de detalle u otra pantalla.
 - Sin SSR.
 - `TicketService` centraliza las llamadas HTTP y el estado compartido de tickets, carga y error. Los componentes llaman a métodos simples del servicio y no manejan HTTP directamente.
-- `TicketService` expone `tickets`, `loading` y `error` como signals de solo lectura y `loadTickets()` para cargar o reintentar.
+- `TicketService` expone `tickets`, `loading` y `error` como signals de solo lectura, `loadTickets()` para cargar o reintentar y `createTicket()` para enviar el `POST` y agregar el ticket creado al inicio de la lista; devuelve el `Observable` para que el componente limpie el formulario o muestre el error de envío.
+- El formulario de creación usa `NonNullableFormBuilder`, validaciones equivalentes al backend (texto obligatorio sin contar espacios y máximos de 120/2000 caracteres) y deshabilita el botón mientras guarda.
 - El modelo `Ticket` usa `TicketStatus` como unión de strings (`'New' | 'InProgress' | 'Resolved' | 'Closed'`) y las fechas llegan como strings ISO desde la API.
 - El proxy de desarrollo de Angular reenvía `/api` al backend para evitar CORS en desarrollo.
 - Al cambiar el estado, esperar la confirmación del servidor antes de actualizar la pantalla; no hacer actualizaciones optimistas.
@@ -129,4 +130,5 @@ frontend/                    Angular 21 (componentes standalone, signals)
 - Paso 3 completado: DTOs en `Dtos/`, `TicketsController` con `GET /api/tickets`, `POST /api/tickets` y `PATCH /api/tickets/{id}/status`, validación con DataAnnotations, estados en JSON como texto y errores con ProblemDetails; flujo verificado contra SQL Server y Swagger.
 - Paso 4 completado: proyecto xUnit `Tickets.Api.Tests` con `WebApplicationFactory<Program>`, 13 pruebas de integración (salud, listar vacío/orden, crear con éxito y validaciones, cambiar estado con éxito/salto/404/estado inválido/sin estado), base separada `TicketsDb_Tests` creada por migraciones y limpiada antes y después de cada prueba; las 13 pruebas pasan y se verificó que `TicketsDb` queda intacta. Tras una revisión de código se aplicó una limpieza conservadora (quitar `AsNoTracking` redundante, añadir prueba de `/health` y documentar `Tickets.Api.http`).
 - Paso 5 completado: aplicación Angular 21 en `frontend/` (componentes standalone y signals, sin SSR ni router), proxy `proxy.conf.json` para `/api`, modelo `Ticket` con estados en español, `TicketService` con `tickets`, `loading` y `error` como signals y `loadTickets()`, pantalla con listado y estados de carga, lista vacía y error con reintento. Verificado con compilación de producción, 2 pruebas unitarias, proxy contra la API real y prueba en navegador de los cuatro estados.
-- Próximo paso: Paso 6 (crear tickets desde Angular).
+- Paso 6 completado: formulario reactivo en `App` (`NonNullableFormBuilder`, `ReactiveFormsModule`) con validaciones de título y descripción equivalentes al backend (obligatorios sin espacios y máximos de 120/2000), mensajes de error por campo y de envío, botón deshabilitado mientras guarda, `TicketService.createTicket()` con `POST /api/tickets` y alta inmediata en el signal `tickets`; el formulario se limpia al confirmar el servidor. Verificado con compilación de producción, 7 pruebas unitarias del frontend, 13 pruebas de integración del backend y prueba real en navegador (formulario vacío sin POST, creación válida, alta sin recargar y persistencia tras recargar).
+- Próximo paso: Paso 7 (cambiar estado).

@@ -73,7 +73,7 @@ Las reglas de trabajo, decisiones y detalles del entorno están en `AGENTS.md`.
 
 **Por qué:** es la primera porción vertical completa y permite aprender Angular con datos reales.
 
-## [ ] Paso 6 — Crear tickets desde Angular
+## [x] Paso 6 — Crear tickets desde Angular
 
 - Construir el formulario reactivo con validaciones equivalentes a las del backend.
 - Deshabilitar el botón mientras guarda y mostrar errores.

@@ -47,6 +47,74 @@ button {
   cursor: pointer;
 }
 
+.create-ticket {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.create-ticket h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.create-ticket form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #b8c0cc;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.field textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.field-error {
+  margin: 0;
+  color: #8a1f1f;
+  font-size: 0.9rem;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #fdecec;
+  color: #8a1f1f;
+}
+
+.submit-button {
+  justify-self: start;
+  border-color: #1f4b8a;
+  background: #1f4b8a;
+  color: #fff;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .ticket-list {
   display: grid;
   gap: 1rem;

@@ -1,8 +1,49 @@
 <main class="page">
   <header class="page-header">
     <h1>Tickets de soporte</h1>
-    <p>Listado de tickets registrados.</p>
+    <p>Creá un ticket nuevo y revisá los existentes.</p>
   </header>
+
+  <section class="create-ticket" aria-labelledby="create-ticket-heading">
+    <h2 id="create-ticket-heading">Nuevo ticket</h2>
+    <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="field">
+        <label for="title">Título</label>
+        <input id="title" type="text" formControlName="title" autocomplete="off" />
+        @if (ticketForm.controls.title.touched && ticketForm.controls.title.hasError('required')) {
+          <p class="field-error">El título es obligatorio.</p>
+        } @else if (
+          ticketForm.controls.title.touched && ticketForm.controls.title.hasError('maxlength')
+        ) {
+          <p class="field-error">El título no puede superar los 120 caracteres.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="description">Descripción</label>
+        <textarea id="description" rows="4" formControlName="description"></textarea>
+        @if (
+          ticketForm.controls.description.touched &&
+          ticketForm.controls.description.hasError('required')
+        ) {
+          <p class="field-error">La descripción es obligatoria.</p>
+        } @else if (
+          ticketForm.controls.description.touched &&
+          ticketForm.controls.description.hasError('maxlength')
+        ) {
+          <p class="field-error">La descripción no puede superar los 2000 caracteres.</p>
+        }
+      </div>
+
+      @if (submitError()) {
+        <p class="form-error" role="alert">{{ submitError() }}</p>
+      }
+
+      <button type="submit" class="submit-button" [disabled]="saving()">
+        {{ saving() ? 'Guardando…' : 'Crear ticket' }}
+      </button>
+    </form>
+  </section>
 
   <section class="tickets" aria-label="Listado de tickets">
     @if (ticketService.loading()) {

@@ -15,7 +15,7 @@ Proyecto oficial en GitHub: [Gero315/FirstProyect_AgentsIA](https://github.com/G
 
 ## Estado del proyecto
 
-En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)**, **Paso 3 (endpoints de tickets)**, **Paso 4 (pruebas del backend)** y **Paso 5 (base de Angular y listado)**.
+En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)**, **Paso 3 (endpoints de tickets)**, **Paso 4 (pruebas del backend)**, **Paso 5 (base de Angular y listado)** y **Paso 6 (crear tickets desde Angular)**.
 
 El recorrido paso a paso y su estado están en [`plan.md`](plan.md). Las reglas de trabajo y decisiones técnicas están en [`AGENTS.md`](AGENTS.md).
 
@@ -48,9 +48,9 @@ backend/
 frontend/               Aplicación Angular 21 (componentes standalone y signals)
   proxy.conf.json       Reenvía /api al backend en desarrollo
   src/app/
-    models/ticket.ts    Modelo Ticket, estado y etiquetas en español
-    services/ticket.service.ts  Llamadas HTTP y estado con signals
-    app.ts/.html/.css   Pantalla principal con el listado
+    models/ticket.ts    Modelo Ticket, CreateTicketRequest, estado y etiquetas en español
+    services/ticket.service.ts  Llamadas HTTP, estado con signals y alta de tickets
+    app.ts/.html/.css   Pantalla principal con formulario reactivo y listado
 ```
 
 La estructura se completa en los pasos siguientes.
@@ -137,6 +137,6 @@ npm start                        # http://localhost:4200
 
 `npm install --legacy-peer-deps` evita un fallo de resolución de peers de npm 10.9.4 con Angular 21/Vitest.
 
-El servidor de desarrollo reenvía `/api` a `http://localhost:5080` mediante `frontend/proxy.conf.json`, así que no hace falta configurar CORS. La pantalla pide `GET /api/tickets` al abrirse y muestra carga, lista vacía, error con botón «Reintentar» o el listado real con estados en español.
+El servidor de desarrollo reenvía `/api` a `http://localhost:5080` mediante `frontend/proxy.conf.json`, así que no hace falta configurar CORS. La pantalla pide `GET /api/tickets` al abrirse y muestra carga, lista vacía, error con botón «Reintentar» o el listado real con estados en español. El formulario «Nuevo ticket» valida título (obligatorio, hasta 120 caracteres) y descripción (obligatoria, hasta 2000 caracteres), muestra los errores por campo y de envío, deshabilita «Crear ticket» mientras guarda y agrega el ticket creado al inicio de la lista sin recargar.
 
 Para compilar producción desde `frontend/`: `npm run build`.

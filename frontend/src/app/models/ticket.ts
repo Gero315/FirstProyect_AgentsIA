@@ -9,6 +9,11 @@ export interface Ticket {
   updatedAt: string;
 }
 
+export interface CreateTicketRequest {
+  title: string;
+  description: string;
+}
+
 export const TICKET_STATUS_LABELS: Record<TicketStatus, string> = {
   New: 'Nuevo',
   InProgress: 'En progreso',
