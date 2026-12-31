@@ -15,7 +15,7 @@ Proyecto oficial en GitHub: [Gero315/FirstProyect_AgentsIA](https://github.com/G
 
 ## Estado del proyecto
 
-En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)**, **Paso 3 (endpoints de tickets)** y **Paso 4 (pruebas del backend)**.
+En construcción. Completados: **Paso 0 (entorno y estructura base)**, **Paso 1 (esqueleto del backend)**, **Paso 2 (modelo y base de datos)**, **Paso 3 (endpoints de tickets)**, **Paso 4 (pruebas del backend)** y **Paso 5 (base de Angular y listado)**.
 
 El recorrido paso a paso y su estado están en [`plan.md`](plan.md). Las reglas de trabajo y decisiones técnicas están en [`AGENTS.md`](AGENTS.md).
 
@@ -45,7 +45,12 @@ backend/
     Domain/             Entidad Ticket y enum TicketStatus
     Dtos/               Contratos de entrada y salida de la API
   Tickets.Api.Tests/    Pruebas de integración con xUnit y base TicketsDb_Tests
-frontend/               aplicación Angular (se crea en el Paso 5)
+frontend/               Aplicación Angular 21 (componentes standalone y signals)
+  proxy.conf.json       Reenvía /api al backend en desarrollo
+  src/app/
+    models/ticket.ts    Modelo Ticket, estado y etiquetas en español
+    services/ticket.service.ts  Llamadas HTTP y estado con signals
+    app.ts/.html/.css   Pantalla principal con el listado
 ```
 
 La estructura se completa en los pasos siguientes.
@@ -63,7 +68,7 @@ Si `docker` pide permisos de administrador, hay que cerrar sesión y volver a en
 
 ## Cómo ejecutar la aplicación
 
-La base de datos, el backend y las pruebas ya están documentados en las secciones siguientes. El orden de arranque completo con el frontend se cierra en el Paso 8; la aplicación Angular se crea en el Paso 5.
+La base de datos, el backend, las pruebas y el frontend ya están documentados en las secciones siguientes. El orden de arranque completo se cierra en el Paso 8.
 
 ### Base de datos (SQL Server en Docker)
 
@@ -119,3 +124,19 @@ dotnet test backend/Tickets.sln
 ```
 
 La primera ejecución crea `TicketsDb_Tests` y aplica la migración inicial. La tabla de tickets se vacía antes y después de cada prueba, por lo que son independientes y repetibles. La suite cubre la salud de la API (`GET /health`), crear, listar y cambiar estado, además de las validaciones (título/descripción) y el ticket inexistente (404).
+
+### Frontend (Angular)
+
+Con SQL Server y la API en marcha, en otra terminal:
+
+```bash
+cd frontend
+npm install --legacy-peer-deps   # solo la primera vez
+npm start                        # http://localhost:4200
+```
+
+`npm install --legacy-peer-deps` evita un fallo de resolución de peers de npm 10.9.4 con Angular 21/Vitest.
+
+El servidor de desarrollo reenvía `/api` a `http://localhost:5080` mediante `frontend/proxy.conf.json`, así que no hace falta configurar CORS. La pantalla pide `GET /api/tickets` al abrirse y muestra carga, lista vacía, error con botón «Reintentar» o el listado real con estados en español.
+
+Para compilar producción desde `frontend/`: `npm run build`.

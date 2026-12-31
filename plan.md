@@ -62,7 +62,7 @@ Las reglas de trabajo, decisiones y detalles del entorno están en `AGENTS.md`.
 
 **Por qué:** es la red de seguridad para modificar el backend sin romper lo existente.
 
-## [ ] Paso 5 — Base de Angular y listado
+## [x] Paso 5 — Base de Angular y listado
 
 - Crear la aplicación Angular y configurar el reenvío de `/api` al backend.
 - Definir el modelo `Ticket` y `TicketService` con signals.

@@ -1,0 +1,31 @@
+<main class="page">
+  <header class="page-header">
+    <h1>Tickets de soporte</h1>
+    <p>Listado de tickets registrados.</p>
+  </header>
+
+  <section class="tickets" aria-label="Listado de tickets">
+    @if (ticketService.loading()) {
+      <p class="message" role="status">Cargando tickets…</p>
+    } @else if (ticketService.error()) {
+      <div class="message error" role="alert">
+        <p>{{ ticketService.error() }}</p>
+        <button type="button" (click)="ticketService.loadTickets()">Reintentar</button>
+      </div>
+    } @else if (ticketService.tickets().length === 0) {
+      <p class="message">No hay tickets todavía.</p>
+    } @else {
+      <ul class="ticket-list">
+        @for (ticket of ticketService.tickets(); track ticket.id) {
+          <li class="ticket">
+            <div class="ticket-header">
+              <h2>{{ ticket.title }}</h2>
+              <span class="status">{{ statusLabels[ticket.status] }}</span>
+            </div>
+            <p class="ticket-description">{{ ticket.description }}</p>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>
