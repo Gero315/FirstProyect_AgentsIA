@@ -79,7 +79,7 @@ frontend/                    Angular 21 (componentes standalone, signals)
 
 - MVP sin inicio de sesión; todos los tickets son compartidos.
 - Campos de `Ticket`: `Id`, `Title`, `Description`, `Status`, `CreatedAt`, `UpdatedAt`.
-- `Title` es obligatorio, máximo 120 caracteres. `Description` es obligatoria, máximo 2000 caracteres.
+- `Title` es obligatorio, máximo 120 caracteres y debe contener al menos una letra. `Description` es obligatoria, máximo 2000 caracteres y debe contener al menos una letra.
 - Estados (`TicketStatus`): `New`, `InProgress`, `Resolved`, `Closed`. En la interfaz se muestran como Nuevo, En progreso, Resuelto y Cerrado.
 - En el MVP se puede cambiar a cualquier estado válido. Un ticket nuevo siempre empieza en `New`.
 - En la base, el estado se guarda como texto, no como número.
@@ -99,7 +99,7 @@ frontend/                    Angular 21 (componentes standalone, signals)
 - Sin SSR.
 - `TicketService` centraliza las llamadas HTTP y el estado compartido de tickets, carga y error. Los componentes llaman a métodos simples del servicio y no manejan HTTP directamente.
 - `TicketService` expone `tickets`, `loading` y `error` como signals de solo lectura, `loadTickets()` para cargar o reintentar y `createTicket()` para enviar el `POST` y agregar el ticket creado al inicio de la lista; devuelve el `Observable` para que el componente limpie el formulario o muestre el error de envío.
-- El formulario de creación usa `NonNullableFormBuilder`, validaciones equivalentes al backend (texto obligatorio sin contar espacios y máximos de 120/2000 caracteres) y deshabilita el botón mientras guarda.
+- El formulario de creación usa `NonNullableFormBuilder`, validaciones equivalentes al backend (texto obligatorio sin contar espacios, al menos una letra y máximos de 120/2000 caracteres) y deshabilita el botón mientras guarda.
 - El modelo `Ticket` usa `TicketStatus` como unión de strings (`'New' | 'InProgress' | 'Resolved' | 'Closed'`) y las fechas llegan como strings ISO desde la API.
 - El proxy de desarrollo de Angular reenvía `/api` al backend para evitar CORS en desarrollo.
 - Al cambiar el estado, esperar la confirmación del servidor antes de actualizar la pantalla; no hacer actualizaciones optimistas.
@@ -131,4 +131,5 @@ frontend/                    Angular 21 (componentes standalone, signals)
 - Paso 4 completado: proyecto xUnit `Tickets.Api.Tests` con `WebApplicationFactory<Program>`, 13 pruebas de integración (salud, listar vacío/orden, crear con éxito y validaciones, cambiar estado con éxito/salto/404/estado inválido/sin estado), base separada `TicketsDb_Tests` creada por migraciones y limpiada antes y después de cada prueba; las 13 pruebas pasan y se verificó que `TicketsDb` queda intacta. Tras una revisión de código se aplicó una limpieza conservadora (quitar `AsNoTracking` redundante, añadir prueba de `/health` y documentar `Tickets.Api.http`).
 - Paso 5 completado: aplicación Angular 21 en `frontend/` (componentes standalone y signals, sin SSR ni router), proxy `proxy.conf.json` para `/api`, modelo `Ticket` con estados en español, `TicketService` con `tickets`, `loading` y `error` como signals y `loadTickets()`, pantalla con listado y estados de carga, lista vacía y error con reintento. Verificado con compilación de producción, 2 pruebas unitarias, proxy contra la API real y prueba en navegador de los cuatro estados.
 - Paso 6 completado: formulario reactivo en `App` (`NonNullableFormBuilder`, `ReactiveFormsModule`) con validaciones de título y descripción equivalentes al backend (obligatorios sin espacios y máximos de 120/2000), mensajes de error por campo y de envío, botón deshabilitado mientras guarda, `TicketService.createTicket()` con `POST /api/tickets` y alta inmediata en el signal `tickets`; el formulario se limpia al confirmar el servidor. Verificado con compilación de producción, 7 pruebas unitarias del frontend, 13 pruebas de integración del backend y prueba real en navegador (formulario vacío sin POST, creación válida, alta sin recargar y persistencia tras recargar).
+- Ajuste posterior al Paso 6: se reforzó la validación de creación para exigir al menos una letra en título y descripción, tanto en backend (`RegularExpression` con `\p{L}`) como en frontend (`containsLetter` con `/\p{L}/u`), con mensajes en español y pruebas para textos de solo números/símbolos y textos mixtos. Verificado con 20 pruebas de integración del backend, 10 pruebas unitarias del frontend y compilación de producción.
 - Próximo paso: Paso 7 (cambiar estado).

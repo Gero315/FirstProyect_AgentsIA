@@ -22,7 +22,7 @@ El recorrido paso a paso y su estado están en [`plan.md`](plan.md). Las reglas 
 ## Decisiones acordadas
 
 - **Alcance del MVP:** tickets compartidos, sin inicio de sesión.
-- **Campos del ticket:** título, descripción, estado, fecha de creación y fecha de actualización.
+- **Campos del ticket:** título, descripción, estado, fecha de creación y fecha de actualización. Título y descripción deben contener al menos una letra.
 - **Estados:** Nuevo, En progreso, Resuelto y Cerrado. En el MVP se puede cambiar a cualquier estado válido; el flujo estricto queda para más adelante.
 - **API:** listar tickets, crear un ticket y cambiar el estado de un ticket. Un ticket nuevo siempre empieza en «Nuevo».
 - **Base de datos:** SQL Server en Docker durante el desarrollo. La cadena de conexión no se guarda en el repositorio.
@@ -137,6 +137,6 @@ npm start                        # http://localhost:4200
 
 `npm install --legacy-peer-deps` evita un fallo de resolución de peers de npm 10.9.4 con Angular 21/Vitest.
 
-El servidor de desarrollo reenvía `/api` a `http://localhost:5080` mediante `frontend/proxy.conf.json`, así que no hace falta configurar CORS. La pantalla pide `GET /api/tickets` al abrirse y muestra carga, lista vacía, error con botón «Reintentar» o el listado real con estados en español. El formulario «Nuevo ticket» valida título (obligatorio, hasta 120 caracteres) y descripción (obligatoria, hasta 2000 caracteres), muestra los errores por campo y de envío, deshabilita «Crear ticket» mientras guarda y agrega el ticket creado al inicio de la lista sin recargar.
+El servidor de desarrollo reenvía `/api` a `http://localhost:5080` mediante `frontend/proxy.conf.json`, así que no hace falta configurar CORS. La pantalla pide `GET /api/tickets` al abrirse y muestra carga, lista vacía, error con botón «Reintentar» o el listado real con estados en español. El formulario «Nuevo ticket» valida título (obligatorio, hasta 120 caracteres) y descripción (obligatoria, hasta 2000 caracteres), exige al menos una letra en ambos campos, muestra los errores por campo y de envío, deshabilita «Crear ticket» mientras guarda y agrega el ticket creado al inicio de la lista sin recargar.
 
 Para compilar producción desde `frontend/`: `npm run build`.

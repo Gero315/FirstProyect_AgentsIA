@@ -76,6 +76,7 @@ Las reglas de trabajo, decisiones y detalles del entorno están en `AGENTS.md`.
 ## [x] Paso 6 — Crear tickets desde Angular
 
 - Construir el formulario reactivo con validaciones equivalentes a las del backend.
+- Exigir al menos una letra en título y descripción, además de los límites de longitud.
 - Deshabilitar el botón mientras guarda y mostrar errores.
 - Agregar el ticket nuevo a la lista sin recargar.
 

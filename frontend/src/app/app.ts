@@ -14,6 +14,11 @@ function requiredText(control: AbstractControl): ValidationErrors | null {
   return typeof value === 'string' && value.trim().length > 0 ? null : { required: true };
 }
 
+function containsLetter(control: AbstractControl): ValidationErrors | null {
+  const value: unknown = control.value;
+  return typeof value === 'string' && /\p{L}/u.test(value) ? null : { containsLetter: true };
+}
+
 @Component({
   selector: 'app-root',
   imports: [ReactiveFormsModule],
@@ -26,8 +31,8 @@ export class App implements OnInit {
   protected readonly statusLabels = TICKET_STATUS_LABELS;
 
   protected readonly ticketForm = this.formBuilder.group({
-    title: ['', [requiredText, Validators.maxLength(120)]],
-    description: ['', [requiredText, Validators.maxLength(2000)]],
+    title: ['', [requiredText, Validators.maxLength(120), containsLetter]],
+    description: ['', [requiredText, Validators.maxLength(2000), containsLetter]],
   });
 
   protected readonly saving = signal(false);

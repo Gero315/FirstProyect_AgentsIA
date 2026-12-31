@@ -95,6 +95,58 @@ describe('App', () => {
     expect(fixture.nativeElement.textContent).toContain('La descripción es obligatoria.');
   });
 
+  it('should reject titles with only numbers or symbols', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    createTicket.mockReturnValue(of(newTicket));
+
+    setFieldValue(fixture, '#title', '001');
+    setFieldValue(fixture, '#description', 'Descripción válida');
+    submitForm(fixture);
+
+    expect(createTicket).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain(
+      'El título debe contener al menos una letra.',
+    );
+
+    setFieldValue(fixture, '#title', '@@@');
+    submitForm(fixture);
+
+    expect(createTicket).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain(
+      'El título debe contener al menos una letra.',
+    );
+  });
+
+  it('should reject descriptions with only numbers or symbols', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    setFieldValue(fixture, '#title', 'Título válido');
+    setFieldValue(fixture, '#description', '12345');
+    submitForm(fixture);
+
+    expect(createTicket).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain(
+      'La descripción debe contener al menos una letra.',
+    );
+  });
+
+  it('should accept texts with letters, numbers and symbols', () => {
+    createTicket.mockReturnValue(of(newTicket));
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    setFieldValue(fixture, '#title', 'Error 001 @soporte');
+    setFieldValue(fixture, '#description', 'Revisar caso #42 (urgente)');
+    submitForm(fixture);
+
+    expect(createTicket).toHaveBeenCalledWith({
+      title: 'Error 001 @soporte',
+      description: 'Revisar caso #42 (urgente)',
+    });
+  });
+
   it('should reject values over the backend limits', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

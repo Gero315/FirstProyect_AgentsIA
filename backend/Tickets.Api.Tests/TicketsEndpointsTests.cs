@@ -129,6 +129,17 @@ public sealed class TicketsEndpointsTests : IClassFixture<TicketsApiFactory>, IA
     }
 
     [Fact]
+    public async Task Create_WithLettersNumbersAndSymbols_Returns201()
+    {
+        TicketResponse created = await CreateTicketAsync(
+            "Error 001 @soporte",
+            "Revisar caso #42 (urgente)");
+
+        Assert.Equal("Error 001 @soporte", created.Title);
+        Assert.Equal("Revisar caso #42 (urgente)", created.Description);
+    }
+
+    [Fact]
     public async Task Create_WithEmptyTitle_Returns400ValidationProblem()
     {
         var request = new CreateTicketRequest
@@ -149,6 +160,23 @@ public sealed class TicketsEndpointsTests : IClassFixture<TicketsApiFactory>, IA
         {
             Title = new string('a', 121),
             Description = "Descripción"
+        };
+
+        HttpResponseMessage response = await _client.PostAsync(TicketsRoute, BuildJsonContent(request));
+
+        await AssertValidationProblemAsync(response, "Title");
+    }
+
+    [Theory]
+    [InlineData("001")]
+    [InlineData("@@@")]
+    [InlineData("  123  ")]
+    public async Task Create_WithTitleWithoutLetters_Returns400ValidationProblem(string title)
+    {
+        var request = new CreateTicketRequest
+        {
+            Title = title,
+            Description = "Descripción válida"
         };
 
         HttpResponseMessage response = await _client.PostAsync(TicketsRoute, BuildJsonContent(request));
@@ -177,6 +205,23 @@ public sealed class TicketsEndpointsTests : IClassFixture<TicketsApiFactory>, IA
         {
             Title = "Título",
             Description = new string('b', 2001)
+        };
+
+        HttpResponseMessage response = await _client.PostAsync(TicketsRoute, BuildJsonContent(request));
+
+        await AssertValidationProblemAsync(response, "Description");
+    }
+
+    [Theory]
+    [InlineData("001")]
+    [InlineData("@@@")]
+    [InlineData("  123  ")]
+    public async Task Create_WithDescriptionWithoutLetters_Returns400ValidationProblem(string description)
+    {
+        var request = new CreateTicketRequest
+        {
+            Title = "Título válido",
+            Description = description
         };
 
         HttpResponseMessage response = await _client.PostAsync(TicketsRoute, BuildJsonContent(request));

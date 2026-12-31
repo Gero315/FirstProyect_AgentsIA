@@ -13,6 +13,11 @@
         @if (ticketForm.controls.title.touched && ticketForm.controls.title.hasError('required')) {
           <p class="field-error">El título es obligatorio.</p>
         } @else if (
+          ticketForm.controls.title.touched &&
+          ticketForm.controls.title.hasError('containsLetter')
+        ) {
+          <p class="field-error">El título debe contener al menos una letra.</p>
+        } @else if (
           ticketForm.controls.title.touched && ticketForm.controls.title.hasError('maxlength')
         ) {
           <p class="field-error">El título no puede superar los 120 caracteres.</p>
@@ -27,6 +32,11 @@
           ticketForm.controls.description.hasError('required')
         ) {
           <p class="field-error">La descripción es obligatoria.</p>
+        } @else if (
+          ticketForm.controls.description.touched &&
+          ticketForm.controls.description.hasError('containsLetter')
+        ) {
+          <p class="field-error">La descripción debe contener al menos una letra.</p>
         } @else if (
           ticketForm.controls.description.touched &&
           ticketForm.controls.description.hasError('maxlength')
